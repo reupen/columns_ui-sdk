@@ -108,11 +108,13 @@ void container_window_v3::register_class() const
 
     wc.lpfnWndProc = &s_on_message;
     wc.hInstance = core_api::get_my_instance();
-    wc.hCursor = LoadCursor(nullptr, m_config.class_cursor);
     wc.hbrBackground = m_config.class_background;
     wc.lpszClassName = m_config.class_name;
     wc.style = m_config.class_styles;
     wc.cbWndExtra = m_config.class_extra_wnd_bytes;
+
+    if (m_config.class_cursor)
+        wc.hCursor = LoadCursor(nullptr, m_config.class_cursor);
 
     if (!RegisterClass(&wc)) {
         pfc::string8 message;

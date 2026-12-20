@@ -2,6 +2,16 @@
  Upgrading the SDK
 ###################
 
+*********************
+ Development version
+*********************
+
+Changes
+=======
+
+- :var:`uie::container_window_v3_config::class_cursor` is now allowed to be
+  ``nullptr``.
+
 ***************
  Version 8.1.0
 ***************
